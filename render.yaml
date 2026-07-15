@@ -1,0 +1,20 @@
+# Render Blueprint for the Tastytrade DXLink stall diagnostic test.
+#
+# This is a WORKER (not a web service) — no HTTP port, just runs the script.
+# Runs for TEST_RUN_SECONDS (default 1800s = 30 min) then exits.
+#
+# After creating the service in Render UI, add these env vars manually:
+#   TASTYTRADE_CLIENT_SECRET
+#   TASTYTRADE_REFRESH_TOKEN
+services:
+  - type: worker
+    name: tt-feed-stall-test
+    runtime: python
+    plan: starter
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python -u tt_feed_test.py"
+    envVars:
+      - key: TEST_RUN_SECONDS
+        value: "1800"
+      - key: PYTHONUNBUFFERED
+        value: "1"
